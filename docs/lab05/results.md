@@ -3,6 +3,8 @@
 **Група:** [вказати групу]  
 **student_id:** S04  
 **Гілка:** lab/05-data-quality  
+**Commit:** 1ce678b
+**Pull Request:** https://github.com/Andrianadyduch/data-engineering-cityflow-S04/pull/4
 
 **Версії програмного забезпечення:**
 - Python: 3.9.6
