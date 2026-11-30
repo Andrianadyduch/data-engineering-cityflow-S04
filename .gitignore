@@ -16,3 +16,9 @@ backups/
 **/.DS_Store
 __pycache__/
 .pytest_cache/
+# Lab 05 - local exports and secrets
+runtime/
+.env.*
+config.local.json
+*.pyc
+*.dump

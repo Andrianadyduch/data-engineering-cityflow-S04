@@ -1,0 +1,76 @@
+{
+  "contract_version": "cityflow_v1",
+  "student_id": "S04",
+  "rules": [
+    {
+      "rule_id": "Q01",
+      "entity": "export",
+      "condition": "All 7 JSON files match manifest counts and SHA-256",
+      "severity": "BLOCK",
+      "reason_code": "EXPORT_INCOMPLETE"
+    },
+    {
+      "rule_id": "Q02",
+      "entity": "orders,items,events",
+      "condition": "Required identifiers are nonempty strings",
+      "severity": "REJECT",
+      "reason_code": "INVALID_IDENTIFIER"
+    },
+    {
+      "rule_id": "Q03",
+      "entity": "orders,items,events",
+      "condition": "Valid timestamps with timezone, finite Decimal amounts and positive integer quantity",
+      "severity": "REJECT",
+      "reason_code": "INVALID_VALUE"
+    },
+    {
+      "rule_id": "Q04",
+      "entity": "orders,items",
+      "condition": "Allowed currencies and statuses; nonnegative amounts",
+      "severity": "REJECT",
+      "reason_code": "INVALID_DOMAIN"
+    },
+    {
+      "rule_id": "Q05",
+      "entity": "orders,items,events",
+      "condition": "Same key and identical normalized business fields",
+      "severity": "DUPLICATE",
+      "reason_code": "EXACT_DUPLICATE"
+    },
+    {
+      "rule_id": "Q06",
+      "entity": "orders,items,events",
+      "condition": "Reject all records with the same key and conflicting business values",
+      "severity": "REJECT",
+      "reason_code": "CONFLICTING_KEY"
+    },
+    {
+      "rule_id": "Q07",
+      "entity": "orders,items,events",
+      "condition": "Orders reference core customers and merchants; items reference accepted orders and core products; events reference accepted orders",
+      "severity": "REJECT",
+      "reason_code": "PARENT_REJECTED"
+    },
+    {
+      "rule_id": "Q08",
+      "entity": "events",
+      "condition": "Payload version equals 1, event type is allowed, delivery_id, occurred_at and available_at are required",
+      "severity": "REJECT",
+      "reason_code": "INVALID_EVENT"
+    },
+    {
+      "rule_id": "Q09",
+      "entity": "orders",
+      "condition": "Warn if abs(total_amount - (subtotal_amount + delivery_fee - discount_amount)) > 0.01",
+      "severity": "WARN",
+      "reason_code": "AMOUNT_MISMATCH"
+    },
+    {
+      "rule_id": "Q10",
+      "entity": "events",
+      "condition": "Warn if reference_time - max(available_at) > 10 days",
+      "severity": "WARN",
+      "reason_code": "STALE_DATA"
+    }
+  ]
+}
