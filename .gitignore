@@ -7,3 +7,18 @@ data/raw/*
 *.zip
 
 .ipynb_checkpoints/
+# Lab 04 - local files and secrets
+.env.lab04
+.venv-lab04/
+data/lab04_variant/
+data/lab04_raw/
+backups/
+**/.DS_Store
+__pycache__/
+.pytest_cache/
+# Lab 05 - local exports and secrets
+runtime/
+.env.*
+config.local.json
+*.pyc
+*.dump
