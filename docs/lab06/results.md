@@ -188,3 +188,10 @@ IDEMPOTENCY: PASS.
 дані попередніх лабораторних робіт.
 
 Файли пакета змін: lab06/changes/S04/.
+
+## Посилання на GitHub
+
+Коміт реалізації: c66c918.
+
+Pull Request:
+https://github.com/Andrianadyduch/data-engineering-cityflow-S04/pull/5
