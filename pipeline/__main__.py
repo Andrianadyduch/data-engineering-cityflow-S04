@@ -332,7 +332,16 @@ def main():
         action="store_true",
     )
 
+    warehouse = subparsers.add_parser("warehouse")
+    warehouse.add_argument("--student", required=True)
+    warehouse.add_argument("--changes", default=None)
+
     args = parser.parse_args()
+
+    if args.command == "warehouse":
+        from pipeline.warehouse import run_warehouse
+        return run_warehouse(args)
+
 
     if args.command == "quality":
         return run_quality(args)

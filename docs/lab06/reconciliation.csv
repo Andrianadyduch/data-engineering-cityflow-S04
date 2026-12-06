@@ -1,0 +1,7 @@
+entity,currency,source_amount,warehouse_amount,difference
+order_items,EUR,232.00,232.00,0.00
+order_items,UAH,3049637.05,3049637.05,0.00
+order_items,USD,623.67,623.67,0.00
+orders,EUR,315.19,315.19,0.00
+orders,UAH,3744938.93,3744938.93,0.00
+orders,USD,790.10,790.10,0.00
