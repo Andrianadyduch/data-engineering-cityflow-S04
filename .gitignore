@@ -22,3 +22,11 @@ runtime/
 config.local.json
 *.pyc
 *.dump
+# Lab07 dbt
+.venv-dbt/
+dbt/profiles.yml
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+dbt/.user.yml
