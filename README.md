@@ -126,3 +126,100 @@ Python-скрипти розташовані в `src/lab02/`:
 Також виявлено розбіжності між `subtotal_amount` і сумою збережених товарних позицій. Частина з них пов'язана з відхиленням позицій через `MISSING_FK`, частина присутня навіть після врахування відхилених записів.
 
 Початкові значення не виправлялися автоматично.
+
+## Лабораторна робота №4 — Надійне отримання даних
+
+Реалізовано отримання даних із ZIP-архіву та REST API,
+збереження raw-відповідей і завантаження до PostgreSQL.
+
+### Локальний запуск
+
+1. Створити Python-середовище та встановити залежності:
+   python -m pip install -r requirements-lab04.txt
+
+2. Розмістити файли власного варіанта в data/lab04_variant/.
+   Створити .env.lab04 із локальними налаштуваннями
+   підключення до PostgreSQL та API-ключем.
+   Секретні файли не додавати до Git.
+
+3. Запустити локальний API:
+   python tools/lab04/start_api.py
+
+4. В іншому терміналі виконати:
+   python src/lab04/main.py check
+   python src/lab04/main.py init-db
+   python -m pytest -q tests/lab04
+   python src/lab04/main.py run
+   python src/lab04/main.py verify
+
+Результати виконання: docs/lab04/results.md
+
+## Лабораторна робота №5 — Data Quality
+
+Реалізовано автоматизований контроль якості даних CityFlow для варіанта S04 із використанням контракту cityflow_v1, правил Q01–Q10, журналювання, карантину та транзакційної публікації.
+
+### Середовище
+
+- Python 3.9.6
+- PostgreSQL 16.15 (Homebrew)
+- psycopg 3.2.10
+- pytest 8.4.2
+
+### Підготовка середовища
+
+```bash
+source .venv/bin/activate
+python -m pip install -r lab05/requirements.txt
+export DATABASE_URL='postgresql:///cityflow_s04'
+```
+
+### Експорт даних та створення SQL-схем
+
+```bash
+python lab05/export_sources.py --student S04 --out runtime/source_01
+python lab05/inspect_export.py runtime/source_01
+python lab05/run_sql.py lab05/05_schema.sql
+```
+
+Для повторного експорту необхідно використовувати новий каталог.
+
+### Запуск pipeline
+
+```bash
+python -m pipeline quality --student S04 --input runtime/source_01 --reference-time 2026-09-08T08:00:00Z
+```
+
+### Автоматизоване тестування
+
+```bash
+python -m pytest -q tests/lab05
+```
+
+Результат: 7 passed.
+
+### Перевірка відкату транзакції
+
+```bash
+python -m pipeline quality --student S04 --input runtime/source_01 --reference-time 2026-09-08T08:00:00Z --fail-before-commit
+```
+
+### Перевірка актуальності даних
+
+```bash
+python -m pipeline quality --student S04 --input runtime/source_01 --reference-time 2026-10-15T08:00:00Z
+```
+
+### Коди завершення
+
+| Статус | Exit code |
+|---|---:|
+| PASS | 0 |
+| WARN | 0 |
+| BLOCKED | 1 |
+| FAILED | 1 |
+
+### Результати
+
+Опрацьовано 24336 записів, прийнято 23813, відхилено 523. Підтверджено ідемпотентність, посилальну цілісність, відсутність дублікатів, відповідність сум за валютами та коректність відкату транзакції.
+
+Детальні результати наведено у [docs/lab05/results.md](docs/lab05/results.md).

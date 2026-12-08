@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: int_orders
+    description: "Інкрементальна модель замовлень"
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              name: valid_int_orders_currency
+              arguments:
+                values: ['UAH', 'EUR', 'USD']
+
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('warehouse', 'dim_customer')
+                field: customer_key
+
+      - name: merchant_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('warehouse', 'dim_merchant')
+                field: merchant_key
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('warehouse', 'dim_date')
+                field: date_key
+
+  - name: stg_items
+    columns:
+      - name: order_item_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: source('warehouse', 'dim_product')
+                field: product_key
+
+  - name: int_items_by_order
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: int_delivery_times
+    columns:
+      - name: delivery_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_orders')
+                field: order_id
+
+  - name: stg_orders
+    description: "Підготовлені дані замовлень зі сховища."
+
+  - name: stg_events
+    description: "Валідовані події доставки."
+
+  - name: mart_orders_daily
+    description: "Денні показники доставлених замовлень за продавцем і валютою. Дата визначається за часовим поясом Europe/Kyiv."
+    columns:
+      - name: order_count
+        description: "Кількість доставлених замовлень."
+      - name: order_amount
+        description: "Загальна сума замовлень у відповідній валюті."
+      - name: avg_order_amount
+        description: "Середня сума одного замовлення."
+      - name: known_units
+        description: "Кількість відомих одиниць товарів."
+      - name: orders_without_items
+        description: "Кількість замовлень без прийнятих товарних позицій."
+
+  - name: mart_delivery_daily
+    description: "Денні показники доставок за продавцем і валютою."
+    columns:
+      - name: delivery_count
+        description: "Загальна кількість доставок."
+      - name: measured_count
+        description: "Кількість доставок із придатною парою часу."
+      - name: missing_duration_count
+        description: "Кількість доставок без придатної тривалості."
+      - name: total_duration_minutes
+        description: "Сумарна тривалість у хвилинах."
+      - name: avg_duration_minutes
+        description: "Середня тривалість виміряних доставок у хвилинах."
