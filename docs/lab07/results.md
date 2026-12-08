@@ -147,3 +147,9 @@ SQL-тести збережено у dbt/tests/.
 працюючий проєкт dbt, аналітичні вітрини,
 інкрементальна модель, автоматичні тести
 та документація моделей.
+
+## GitHub
+
+- Гілка: lab/07-dbt
+- Коміт реалізації: 8b3ec79
+- Pull Request: https://github.com/Andrianadyduch/data-engineering-cityflow-S04/pull/6
